@@ -1,3 +1,3 @@
-# intellix package
+from .preprocessing import ImagePreprocessor
 
-# Import submodules here
+__all__ = ['ImagePreprocessor']

@@ -1,17 +1,18 @@
-from PIL import Image
-from torchvision import transforms
+import cv2
+import numpy as np
+from typing import Tuple
 
 class ImagePreprocessor:
-    def __init__(self, size: int = 256, mean: float = 0.5, std: float = 0.5):
-        self.size = size
-        self.mean = mean
-        self.std = std
-        self.transform = transforms.Compose([
-            transforms.Resize(size),
-            transforms.CenterCrop(size),
-            transforms.ToTensor(),
-            transforms.Normalize(mean, std)
-        ])
+    def __init__(self, image_size: Tuple[int, int] = (224, 224)):
+        self.image_size = image_size
 
-    def preprocess(self, image: Image):
-        return self.transform(image)
+    def resize_image(self, image: np.ndarray) -> np.ndarray:
+        return cv2.resize(image, self.image_size)
+
+    def normalize_image(self, image: np.ndarray) -> np.ndarray:
+        return image / 255.0
+
+    def preprocess_image(self, image: np.ndarray) -> np.ndarray:
+        resized_image = self.resize_image(image)
+        normalized_image = self.normalize_image(resized_image)
+        return normalized_image
